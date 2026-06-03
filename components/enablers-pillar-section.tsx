@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import { Pillar } from "@/lib/data";
 import { brandColors } from "@/lib/theme";
+import { useInteraction } from "@/lib/interaction-context";
+import { cn } from "@/lib/utils";
 
 interface EnablersPillarSectionProps {
   pillars: Pillar[];
@@ -37,6 +41,8 @@ const pillarNameColors: Record<Pillar["id"], string> = {
 };
 
 export function EnablersPillarSection({ pillars }: EnablersPillarSectionProps) {
+  const { activeId, highlightedIds, activate, deactivate } = useInteraction();
+  const hasActive = highlightedIds.size > 0;
   return (
     <div className="space-y-20">
       {pillars.map((pillar, pillarIndex) => {
@@ -72,20 +78,45 @@ export function EnablersPillarSection({ pillars }: EnablersPillarSectionProps) {
                   {overview}
                 </p>
 
-                {/* Items listed vertically */}
+                {/* Items listed vertically with interaction */}
                 <div className="mt-6 space-y-4">
-                  {pillar.items.map((item) => (
-                    <div key={item.id} className="border-l-2 border-brand-sage-200 pl-4">
-                      <p className="font-sans text-sm font-bold text-brand-brown-900">
-                        {item.label}
-                      </p>
-                      {item.description && (
-                        <p className="mt-1 text-xs leading-relaxed text-brand-brown-700/80">
-                          {item.description}
+                  {pillar.items.map((item) => {
+                    const isItemActive = activeId === item.id;
+                    const isHighlighted = highlightedIds.has(item.id);
+                    const isDimmed = hasActive && !isHighlighted;
+
+                    return (
+                      <div
+                        key={item.id}
+                        onMouseEnter={() => activate(item.id)}
+                        onMouseLeave={() => deactivate()}
+                        onFocus={() => activate(item.id)}
+                        onBlur={() => deactivate()}
+                        tabIndex={0}
+                        role="button"
+                        aria-label={item.label}
+                        className={cn(
+                          "border-l-2 pl-4 rounded-r cursor-default transition-all duration-200",
+                          "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand-orange-400",
+                          isItemActive
+                            ? "border-brand-orange-400 bg-brand-cream-100"
+                            : isHighlighted
+                            ? "border-brand-orange-400/60 bg-brand-cream-100/60"
+                            : "border-brand-sage-200",
+                          isDimmed && "opacity-25",
+                        )}
+                      >
+                        <p className="font-sans text-sm font-bold text-brand-brown-900">
+                          {item.label}
                         </p>
-                      )}
-                    </div>
-                  ))}
+                        {item.description && (
+                          <p className="mt-1 text-xs leading-relaxed text-brand-brown-800">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

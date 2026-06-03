@@ -24,7 +24,7 @@ export function ConcludingStatement({ text }: ConcludingStatementProps) {
       </div>
 
       <div className="relative z-10 mx-auto max-w-3xl text-center">
-        <p className="font-serif text-lg leading-relaxed text-brand-cream-100 md:text-xl lg:text-2xl lg:leading-relaxed">
+        <p className="font-serif text-lg leading-relaxed text-white md:text-xl lg:text-2xl lg:leading-relaxed">
           {text}
         </p>
       </div>

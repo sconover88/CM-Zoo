@@ -16,26 +16,35 @@ interface TransitionTextProps {
 export function TransitionText({ text, fromLayer, toLayer }: TransitionTextProps) {
   return (
     <div
-      className="w-full bg-brand-cream-100 py-12 px-4"
+      className="w-full bg-[#016744] py-10 px-4"
       role="separator"
       aria-label={`Transition from ${fromLayer} to ${toLayer}`}
     >
-      {/* Top decorative divider */}
-      <div className="mx-auto mb-6 flex max-w-3xl items-center gap-4">
-        <span className="h-px flex-1 bg-brand-sage-200" />
-        <span className="text-brand-sage-600 text-sm font-sans tracking-widest uppercase">
-          {fromLayer} → {toLayer}
-        </span>
-        <span className="h-px flex-1 bg-brand-sage-200" />
+      <div className="mx-auto max-w-5xl">
+        {/* Layer labels with directional arrow */}
+        <div className="flex items-center justify-center gap-4 mb-4">
+          <span className="font-sans text-xs font-bold uppercase tracking-widest text-white/60">
+            {fromLayer}
+          </span>
+          <span
+            className="font-sans text-brand-orange-400 font-bold text-lg leading-none"
+            aria-hidden="true"
+          >
+            ↓
+          </span>
+          <span className="font-sans text-xs font-bold uppercase tracking-widest text-white">
+            {toLayer}
+          </span>
+        </div>
+
+        {/* Accent rule */}
+        <div className="mx-auto mb-5 h-px w-24 bg-brand-orange-400/40" aria-hidden="true" />
+
+        {/* Narrative */}
+        <p className="mx-auto max-w-2xl text-center font-serif italic text-lg leading-relaxed text-white">
+          {text}
+        </p>
       </div>
-
-      {/* Transition narrative */}
-      <p className="mx-auto max-w-2xl text-center font-serif italic text-lg leading-relaxed text-brand-brown-700">
-        {text}
-      </p>
-
-      {/* Bottom decorative divider */}
-      <div className="mx-auto mt-6 h-px max-w-3xl bg-brand-sage-200" />
     </div>
   );
 }

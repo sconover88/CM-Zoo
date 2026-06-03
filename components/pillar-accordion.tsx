@@ -16,9 +16,9 @@ interface PillarAccordionProps {
 
 /** Header background color for each pillar - SOLID opaque colors */
 const pillarHeaderBg: Record<Pillar["id"], string> = {
-  people: "bg-[#e8c9a8]",
-  planet: "bg-[#adb89e]",
-  profit: "bg-[#c4b9a8]",
+  people: "bg-[#fce5e5]",
+  planet: "bg-[#d8eeb8]",
+  profit: "bg-[#d8e6f0]",
 };
 
 /** Header text color for each pillar */
@@ -118,7 +118,7 @@ export function PillarAccordion({ pillars, layerId }: PillarAccordionProps) {
                   </span>
                   <span className="text-brand-brown-700" aria-hidden="true">⟶</span>
                 </div>
-                <p className="text-xs leading-relaxed text-brand-brown-700">
+                <p className="text-xs leading-relaxed text-brand-brown-800">
                   {pillar.collapsedSummary}
                 </p>
               </div>

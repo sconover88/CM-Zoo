@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { playfairDisplay, inter } from "@/lib/fonts";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { SiteNav } from "@/components/site-nav";
+import { InteractionProvider } from "@/lib/interaction-context";
 
 export const metadata: Metadata = {
   title: "Cheyenne Mountain Zoo | Strategic Story",
@@ -20,13 +22,17 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
+        "scroll-smooth",
         playfairDisplay.variable,
         inter.variable,
         "font-sans"
       )}
     >
       <body className="min-h-full flex flex-col bg-brand-cream-50 text-brand-brown-900">
-        {children}
+        <SiteNav />
+        <InteractionProvider>
+          {children}
+        </InteractionProvider>
       </body>
     </html>
   );

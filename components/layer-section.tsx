@@ -1,14 +1,11 @@
 import Image from "next/image";
-import { Layer } from "@/lib/data";
+import { Layer, journeyNodes } from "@/lib/data";
 import { Card, CardContent } from "@/components/ui/card";
 import { LayerHeading } from "@/components/layer-heading";
 import { PillarAccordion } from "@/components/pillar-accordion";
-import { EnablersPillarSection } from "@/components/enablers-pillar-section";
 import { DecorativeElement } from "@/components/decorative-element";
-import { PaintSplash } from "@/components/paint-splash";
 import { BrushstrokeDivider } from "@/components/brushstroke-divider";
-import { JourneyTrailMap } from "@/components/journey-trail-map";
-import { JourneyStepper } from "@/components/journey-stepper";
+import { JourneyOrbs } from "@/components/journey-orbs";
 
 interface LayerSectionProps {
   layer: Layer;
@@ -41,7 +38,7 @@ const layerHeroImages: Record<string, { src: string; alt: string; subtitle: stri
   },
 };
 
-/** Paint splash config - only on index 0 (guest journey) */
+/** Paint splash config — kept for potential future use */
 const splashConfig: Record<number, { variant: "cream" | "grey"; position: "left" | "right" } | null> = {
   0: { variant: "cream", position: "right" },
   1: null,
@@ -50,15 +47,15 @@ const splashConfig: Record<number, { variant: "cream" | "grey"; position: "left"
 
 export function LayerSection({ layer, index }: LayerSectionProps) {
   const headingId = `layer-heading-${layer.id}`;
-  const splash = splashConfig[index];
   const heroImage = layerHeroImages[layer.id];
 
   // Enablers and Outcomes get the full-width hero treatment
   if (heroImage) {
     return (
       <section
+        id={layer.id}
         aria-labelledby={headingId}
-        className="w-full animate-layer-entrance opacity-0"
+        className="w-full animate-layer-entrance opacity-0 scroll-mt-16"
         style={{ animationDelay: `${index * 150}ms` }}
       >
         {/* Full-width hero image with subtle fade at top and bottom edges only */}
@@ -105,11 +102,7 @@ export function LayerSection({ layer, index }: LayerSectionProps) {
         {/* Pillar cards below the hero */}
         <Card className="relative w-full overflow-hidden bg-brand-cream-50 shadow-sm">
           <CardContent className="relative z-10 space-y-6 px-6 py-8 md:px-8 lg:px-10">
-            {layer.id === "enablers" ? (
-              <EnablersPillarSection pillars={layer.pillars} />
-            ) : (
-              <PillarAccordion pillars={layer.pillars} layerId={layer.id} />
-            )}
+            <PillarAccordion pillars={layer.pillars} layerId={layer.id} />
           </CardContent>
 
           <DecorativeElement
@@ -122,47 +115,26 @@ export function LayerSection({ layer, index }: LayerSectionProps) {
     );
   }
 
-  // Guest Journey layer: interactive journey maps
+  // Guest Journey layer: organic circle cluster
   return (
     <section
+      id={layer.id}
       aria-labelledby={headingId}
-      className="w-full animate-layer-entrance opacity-0"
+      className="w-full animate-layer-entrance opacity-0 scroll-mt-16"
       style={{ animationDelay: `${index * 150}ms` }}
     >
       <Card className="relative w-full overflow-hidden bg-brand-cream-50 shadow-sm">
-        <CardContent className="relative z-10 space-y-6 px-6 py-8 md:px-8 lg:px-10">
+        <CardContent className="relative z-10 space-y-8 px-6 py-8 md:px-8 lg:px-10">
           <div id={headingId}>
             <LayerHeading name={layer.name} index={index} />
+            <p className="mt-3 max-w-2xl text-sm text-brand-brown-700 leading-relaxed">
+              Hover any element to see how it connects across the framework.
+              Click to explore details.
+            </p>
           </div>
 
-          <div className="relative mb-10 space-y-8">
-            {/* Paint splash behind journey maps */}
-            {splash && (
-              <PaintSplash variant={splash.variant} position={splash.position} />
-            )}
-
-            {/* Option A: Trail Path */}
-            <div className="relative z-10">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-brown-700/50 mb-3">
-                Option A: Trail Path
-              </p>
-              <div className="border border-brand-sage-200 bg-white p-4 md:p-6 shadow-sm">
-                <JourneyTrailMap />
-              </div>
-            </div>
-
-            {/* Option B: Stepper */}
-            <div className="relative z-10">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-brown-700/50 mb-3">
-                Option B: Stepper
-              </p>
-              <div className="border border-brand-sage-200 bg-white p-4 md:p-6 shadow-sm">
-                <JourneyStepper />
-              </div>
-            </div>
-          </div>
-
-          <PillarAccordion pillars={layer.pillars} layerId={layer.id} />
+          {/* Organic orb cluster */}
+          <JourneyOrbs nodes={journeyNodes} />
         </CardContent>
 
         <DecorativeElement

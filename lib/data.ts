@@ -482,3 +482,127 @@ export const pageContent: PageContent = {
   concludingStatement:
     "From the Guest Journey that inspires visitors, through the Enablers that power our operations, to the Strategic Outcomes that secure our future—Cheyenne Mountain Zoo's strategy is a connected story of purpose, capability, and impact. Each layer strengthens the others, creating a virtuous cycle that will carry our mission forward for the next hundred years.",
 };
+
+// ─── JOURNEY NODES (flat list for the organic circle UI) ──────────────────────
+
+export interface JourneyNode {
+  id: string;
+  label: string;
+  shortDescription: string;
+  detail: string;
+}
+
+export const journeyNodes: JourneyNode[] = [
+  {
+    id: "jn-ticketing",
+    label: "Ticketing",
+    shortDescription: "Seamless entry from online purchase to gate scan",
+    detail:
+      "Every visit begins before guests arrive. Our seamless ticketing experience—from mobile purchase to contactless entry—sets the tone for a stress-free day. Dynamic pricing ensures accessibility while optimizing attendance, and membership recognition at the gate makes returning guests feel valued the moment they step through.",
+  },
+  {
+    id: "jn-exhibits",
+    label: "Exhibits",
+    shortDescription: "Immersive habitats that bring guests face-to-face with wildlife",
+    detail:
+      "Our naturalistic exhibits are designed to dissolve the boundary between observer and animal. Each habitat tells an ecological story—connecting species to their wild origins, highlighting conservation challenges, and inspiring guests to see themselves as part of the solution. Every exhibit is a stage for wildlife, a classroom for conservation, and a theater for wonder.",
+  },
+  {
+    id: "jn-giraffe-feeding",
+    label: "Giraffe Feeding",
+    shortDescription: "Our signature hand-feeding experience—a memory for life",
+    detail:
+      "The giraffe feeding experience is the emotional centerpiece of a Cheyenne Mountain Zoo visit. Guests of all ages extend their hands to one of the tallest animals on Earth, creating a moment of genuine connection that transcends the typical zoo experience. This encounter is made possible by world-class animal care, expert keeper guidance, and habitats designed for both animal welfare and guest intimacy.",
+  },
+  {
+    id: "jn-conservation",
+    label: "Conservation Storytelling",
+    shortDescription: "Connecting every visit to global species survival",
+    detail:
+      "Conservation isn't an abstract concept at Cheyenne Mountain Zoo—it's woven into every exhibit, every keeper talk, and every interpretive panel. We tell the story of endangered species, critical habitats, and the field programs that are making a measurable difference. Guests leave not just inspired, but informed about how their visit directly funds conservation outcomes around the world.",
+  },
+  {
+    id: "jn-donor-member",
+    label: "Donor & Member Touchpoints",
+    shortDescription: "Recognition and engagement for our most committed supporters",
+    detail:
+      "Members and donors are the financial backbone of our mission. Throughout the zoo, their contributions are acknowledged through named exhibits, recognition walls, and exclusive benefits. Member-only events and behind-the-scenes experiences deepen their sense of belonging and investment. Every touchpoint is designed to reinforce the message: your commitment makes this possible.",
+  },
+  {
+    id: "jn-events",
+    label: "Events",
+    shortDescription: "Special events that deepen community connection to the zoo",
+    detail:
+      "From evening fundraising galas to family-friendly festivals, events transform the zoo into a living venue for community celebration. These occasions extend our revenue model beyond daily admissions, attract new audiences, and give existing supporters a reason to return. Each event is carefully designed to feel distinctly 'zoo'—bringing the magic of wildlife into social and celebratory contexts.",
+  },
+  {
+    id: "jn-food-retail",
+    label: "Food & Retail",
+    shortDescription: "Mission-aligned dining and merchandise that extend the zoo story",
+    detail:
+      "Food and retail at Cheyenne Mountain Zoo are designed as extensions of the guest experience, not afterthoughts. Themed dining destinations celebrate local partnerships and seasonal ingredients. Our retail assortment prioritizes mission-aligned merchandise—products that connect purchases to conservation. Every transaction is an opportunity to deepen guest connection to our purpose.",
+  },
+  {
+    id: "jn-education",
+    label: "Educational Moments",
+    shortDescription: "Learning woven naturally into every part of the visit",
+    detail:
+      "Education at Cheyenne Mountain Zoo isn't confined to a classroom—it happens everywhere, all the time. Keeper talks, spontaneous animal encounters, interactive stations, and interpretive design create a continuous learning environment. Our education strategy is calibrated to reach guests at every age and knowledge level, building conservation literacy one visit at a time.",
+  },
+];
+
+// ─── CROSS-SECTION CONNECTION MAP ─────────────────────────────────────────────
+
+export interface Connection {
+  journeyNodeId: string;
+  enablerItemIds: string[];
+  outcomeItemIds: string[];
+}
+
+/**
+ * Maps each Guest Journey node to the Enabler items that power it and the
+ * Strategic Outcome items it drives. Used by the interaction context to
+ * compute which elements to highlight or dim when any item is activated.
+ */
+export const connections: Connection[] = [
+  {
+    journeyNodeId: "jn-ticketing",
+    enablerItemIds: ["en-profit-1", "en-profit-4", "en-people-5"],
+    outcomeItemIds: ["out-profit-1", "out-people-1"],
+  },
+  {
+    journeyNodeId: "jn-exhibits",
+    enablerItemIds: ["en-planet-4", "en-people-4", "en-planet-6"],
+    outcomeItemIds: ["out-people-1", "out-planet-3", "out-people-4"],
+  },
+  {
+    journeyNodeId: "jn-giraffe-feeding",
+    enablerItemIds: ["en-people-4", "en-people-3", "en-planet-4"],
+    outcomeItemIds: ["out-people-1", "out-people-4"],
+  },
+  {
+    journeyNodeId: "jn-conservation",
+    enablerItemIds: ["en-planet-6", "en-people-3", "en-planet-4", "en-planet-5"],
+    outcomeItemIds: ["out-planet-1", "out-planet-3", "out-people-4"],
+  },
+  {
+    journeyNodeId: "jn-donor-member",
+    enablerItemIds: ["en-profit-1", "en-profit-2", "en-profit-6"],
+    outcomeItemIds: ["out-profit-2", "out-planet-1", "out-profit-4"],
+  },
+  {
+    journeyNodeId: "jn-events",
+    enablerItemIds: ["en-profit-6", "en-people-5", "en-profit-3"],
+    outcomeItemIds: ["out-profit-2", "out-people-2", "out-profit-1"],
+  },
+  {
+    journeyNodeId: "jn-food-retail",
+    enablerItemIds: ["en-profit-3", "en-planet-5", "en-profit-4"],
+    outcomeItemIds: ["out-profit-1", "out-planet-4", "out-profit-3"],
+  },
+  {
+    journeyNodeId: "jn-education",
+    enablerItemIds: ["en-people-3", "en-planet-6", "en-people-2"],
+    outcomeItemIds: ["out-people-4", "out-people-2", "out-planet-3"],
+  },
+];
